@@ -1,0 +1,2079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESERVVAN by Tuscombis</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --green:       #00C853;
+  --green-dark:  #00A844;
+  --green-light: #E8FFF1;
+  --text:        #1A1A2E;
+  --muted:       #6B7280;
+  --border:      #E5E7EB;
+  --white:       #FFFFFF;
+  --bg:          #F7F8FA;
+  --yellow:      #FFB300;
+  --red:         #EF4444;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #D0D0D0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px;
+}
+
+.phone {
+  width: 390px;
+  min-height: 844px;
+  background: var(--bg);
+  border-radius: 48px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.30);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  min-height: 844px;
+}
+.screen.active { display: flex; }
+
+/* TOP BAR */
+.topbar {
+  background: var(--green);
+  padding: 52px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.topbar h1 { font-size: 17px; font-weight: 700; color: #fff; flex: 1; }
+.back-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.3); }
+
+/* CONTENT */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+.content::-webkit-scrollbar { display: none; }
+
+.section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 14px;
+}
+
+/* BUTTONS */
+.btn-main {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin-top: 10px;
+  transition: background 0.15s, transform 0.1s;
+  display: block;
+  text-align: center;
+}
+.btn-main:active { transform: scale(0.98); background: var(--green-dark); }
+
+.btn-outline {
+  background: var(--white);
+  color: var(--green-dark);
+  border: 2px solid var(--green);
+  border-radius: 16px;
+  padding: 14px;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin-top: 10px;
+  transition: background 0.15s;
+}
+.btn-outline:hover { background: var(--green-light); }
+
+/* TAB BAR */
+.tab-bar {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 10px 0 24px;
+  flex-shrink: 0;
+}
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.tab-icon { font-size: 22px; }
+.tab-label { font-size: 10px; font-weight: 600; color: var(--muted); }
+.tab.active .tab-label { color: var(--green); }
+
+/* ========================= */
+/* LOGO RESERVVAN SVG INLINE */
+/* ========================= */
+.reservvan-logo-svg {
+  height: 44px;
+  width: auto;
+}
+
+/* ========================= */
+/* S1: HOME / BUSCAR         */
+/* ========================= */
+.home-header {
+  background: var(--green);
+  padding: 52px 20px 28px;
+  flex-shrink: 0;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.tuscombis-badge {
+  background: rgba(255,255,255,0.18);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.3px;
+}
+
+.greeting {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.greeting-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  margin-bottom: 22px;
+}
+
+/* SEARCH CARD */
+.search-card {
+  background: var(--white);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+}
+
+.search-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.search-field {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  position: relative;
+}
+.search-field:hover { border-color: var(--green); }
+.search-field.filled { border-color: var(--green); background: var(--green-light); }
+
+.search-field-icon { font-size: 18px; flex-shrink: 0; }
+.search-field-text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.search-field-placeholder {
+  flex: 1;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.swap-btn-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0;
+}
+.swap-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--green-light);
+  border: 2px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--green-dark);
+  transition: transform 0.3s, background 0.15s;
+}
+.swap-btn:hover { background: var(--green); color: #fff; transform: rotate(180deg); }
+
+.date-field {
+  background: var(--bg);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.date-field-text { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+.date-change { font-size: 12px; font-weight: 700; color: var(--green-dark); cursor: pointer; }
+
+.btn-buscar {
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 16px;
+  padding: 16px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  margin-top: 14px;
+  transition: background 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-buscar:active { transform: scale(0.98); background: var(--green-dark); }
+
+/* RECIENTES */
+.reciente-item {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.15s;
+}
+.reciente-item:hover { border-color: var(--green); }
+.reciente-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: var(--green-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.reciente-text { flex: 1; }
+.reciente-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
+.reciente-text small  { font-size: 11px; color: var(--muted); }
+.reciente-arrow { color: var(--muted); font-size: 18px; }
+
+/* ===== SELECTOR ORIGEN/DESTINO ===== */
+.selector-header {
+  background: var(--green);
+  padding: 52px 20px 20px;
+  flex-shrink: 0;
+}
+.selector-header h1 { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+.selector-header p  { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+.parada-list { padding: 12px 20px; }
+
+.parada-item {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.parada-item:hover { border-color: var(--green); }
+.parada-item.selected { border-color: var(--green); background: var(--green-light); }
+.parada-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.parada-item.selected .parada-dot { background: var(--green); }
+.parada-info { flex: 1; }
+.parada-info strong { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
+.parada-info small  { font-size: 11px; color: var(--muted); }
+.parada-check { color: var(--green); font-size: 20px; opacity: 0; transition: opacity 0.15s; }
+.parada-item.selected .parada-check { opacity: 1; }
+
+/* ===== S3: RESULTADOS ===== */
+.result-header {
+  background: var(--green);
+  padding: 52px 20px 0;
+  flex-shrink: 0;
+}
+.route-pill {
+  background: rgba(255,255,255,0.2);
+  border-radius: 50px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.route-pill-text { font-size: 14px; font-weight: 700; color: #fff; }
+.route-pill-arrow { font-size: 16px; color: rgba(255,255,255,0.7); }
+
+.result-tabs {
+  display: flex;
+  gap: 0;
+  background: rgba(0,0,0,0.12);
+  border-radius: 14px 14px 0 0;
+  padding: 4px 4px 0;
+  margin: 0 -20px;
+  padding: 4px 20px 0;
+}
+.rtab {
+  flex: 1;
+  text-align: center;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  border-radius: 10px 10px 0 0;
+  transition: all 0.15s;
+}
+.rtab.active { background: var(--bg); color: var(--text); }
+
+/* TRIP CARD RESULTADO */
+.result-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  transition: border-color 0.15s, transform 0.1s;
+}
+.result-card:hover { border-color: var(--green); }
+.result-card:active { transform: scale(0.99); }
+.result-card.lleno { opacity: 0.5; pointer-events: none; border-style: dashed; }
+
+.rc-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.rc-times {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rc-time-block { text-align: center; }
+.rc-time { font-size: 28px; font-weight: 800; color: var(--text); line-height: 1; letter-spacing: -1px; }
+.rc-stop { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.rc-arrow-mid {
+  font-size: 20px;
+  color: var(--green);
+  margin-top: 4px;
+}
+.rc-price-block { text-align: right; }
+.rc-price { font-size: 22px; font-weight: 800; color: var(--green-dark); }
+.rc-price-label { font-size: 11px; color: var(--muted); }
+
+.rc-divider { border: none; border-top: 1px solid var(--border); margin-bottom: 12px; }
+
+.rc-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rc-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+.tag-green  { background: var(--green-light); color: var(--green-dark); }
+.tag-yellow { background: #FFF8E1; color: #B45309; }
+.tag-gray   { background: #F3F4F6; color: var(--muted); }
+.tag-red    { background: #FEE2E2; color: #B91C1C; }
+
+.rc-seats { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.rc-seats.pocos { color: #B45309; }
+.rc-recorrido { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+
+/* ===== S4: DETALLE VIAJE ===== */
+.detail-hero {
+  background: var(--green);
+  padding: 52px 20px 24px;
+  flex-shrink: 0;
+}
+.detail-times {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.detail-time-block { text-align: center; }
+.detail-time { font-size: 42px; font-weight: 800; color: #fff; letter-spacing: -2px; line-height: 1; }
+.detail-stop { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.detail-arrow { font-size: 28px; color: rgba(255,255,255,0.6); margin-top: 6px; }
+
+.detail-badges {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.detail-badge {
+  background: rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ROUTE STOPS */
+.route-container { position: relative; padding-left: 28px; }
+.route-line {
+  position: absolute;
+  left: 9px; top: 24px; bottom: 24px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--green), var(--yellow));
+  border-radius: 4px;
+}
+.stop-row { position: relative; margin-bottom: 12px; }
+.stop-dot {
+  position: absolute;
+  left: -23px; top: 18px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--border);
+  border: 2.5px solid var(--white);
+  box-shadow: 0 0 0 2px var(--border);
+  transition: all 0.15s;
+}
+.stop-dot.origen  { background: var(--green);  box-shadow: 0 0 0 2px var(--green); }
+.stop-dot.destino { background: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
+.stop-dot.end     { background: #9CA3AF; box-shadow: 0 0 0 2px #9CA3AF; }
+
+.stop-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+}
+.stop-card.mi-origen  { border-color: var(--green); background: var(--green-light); }
+.stop-card.mi-destino { border-color: var(--yellow); background: #FFFBEB; }
+
+.stop-name   { font-size: 14px; font-weight: 700; color: var(--text); }
+.stop-time   { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.stop-badge  { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-top: 6px; }
+.stop-badge-green  { background: var(--green); color: #fff; }
+.stop-badge-yellow { background: var(--yellow); color: #fff; }
+
+/* INFO CONDUCTOR */
+.conductor-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.conductor-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+.conductor-info strong { display: block; font-size: 15px; font-weight: 700; color: var(--text); }
+.conductor-info small  { font-size: 12px; color: var(--muted); }
+.conductor-rating { margin-left: auto; text-align: right; }
+.rating-stars { font-size: 14px; }
+.rating-num { font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* ===== TIPO RESERVA ===== */
+.type-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.type-card.selected { border-color: var(--green); background: var(--green-light); }
+.type-icon { font-size: 36px; }
+.type-info strong { display: block; font-size: 17px; font-weight: 800; color: var(--text); }
+.type-info small  { font-size: 12px; color: var(--muted); margin-top: 2px; display: block; }
+.radio-dot {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.15s;
+}
+.radio-dot.on { border-color: var(--green); }
+.radio-dot.on::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--green); display: block; }
+
+/* DIAS SEMANA */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.wday {
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  background: var(--white);
+  transition: all 0.15s;
+}
+.wday.selected { border-color: var(--green); background: var(--green); }
+.wday .wl { font-size: 13px; font-weight: 800; color: var(--text); }
+.wday.selected .wl { color: #fff; }
+
+.pills-box {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  margin-bottom: 16px;
+}
+.pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; min-height: 28px; }
+.pill {
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+/* DIAS DIARIA */
+.day-row {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.15s;
+}
+.day-row.selected { border-color: var(--green); background: var(--green-light); }
+.day-av {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--green-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 800;
+  color: var(--green-dark);
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.day-row.selected .day-av { background: var(--green); color: #fff; }
+.day-info strong { display: block; font-size: 15px; font-weight: 700; color: var(--text); }
+.day-info small  { font-size: 12px; color: var(--muted); }
+.day-check { margin-left: auto; color: var(--green); font-size: 20px; opacity: 0; transition: opacity 0.15s; }
+.day-row.selected .day-check { opacity: 1; }
+
+/* PAGO */
+.pago-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: all 0.15s;
+}
+.pago-card.selected { border-color: var(--green); background: var(--green-light); }
+.pago-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+.pago-info strong { display: block; font-size: 17px; font-weight: 800; color: var(--text); }
+.pago-info small  { font-size: 12px; color: var(--muted); margin-top: 2px; display: block; }
+
+/* CONFIRM */
+.confirm-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1.5px solid var(--border);
+  margin-bottom: 16px;
+}
+.confirm-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.confirm-row:last-child { border-bottom: none; }
+.confirm-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: var(--green-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.confirm-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.confirm-value { font-size: 15px; font-weight: 700; color: var(--text); }
+
+/* SUCCESS */
+.success-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  text-align: center;
+}
+.success-icon {
+  width: 90px; height: 90px;
+  background: var(--green-light);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px;
+  margin-bottom: 24px;
+  border: 3px solid var(--green);
+}
+.success-title { font-size: 26px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.success-sub   { font-size: 14px; color: var(--muted); line-height: 1.5; margin-bottom: 28px; }
+
+/* MIS VIAJES */
+.tab-switcher {
+  display: flex;
+  margin-bottom: 18px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 4px;
+  border: 1.5px solid var(--border);
+}
+.tab-sw {
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-sw.active { background: var(--green); color: #fff; }
+
+.viaje-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.viaje-card:hover { border-color: var(--green); }
+.viaje-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.viaje-route { font-size: 16px; font-weight: 800; color: var(--text); }
+.viaje-sub   { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.viaje-date  { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.6; }
+.viaje-meta  { display: flex; gap: 8px; align-items: center; }
+.status { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.status-active { background: var(--green-light); color: var(--green-dark); }
+.status-done   { background: #F3F4F6; color: var(--muted); }
+
+.spacer-sm { height: 8px; }
+.spacer-md { height: 16px; }
+
+/* ===== SEGUIMIENTO ===== */
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0   rgba(0,200,83,0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(0,200,83,0); }
+  100% { box-shadow: 0 0 0 0   rgba(0,200,83,0); }
+}
+.pulse { width:10px; height:10px; border-radius:50%; background:var(--green); flex-shrink:0; animation:pulse 1.8s infinite; }
+
+@keyframes moveVanSeg {
+  0%   { transform: translate(140px, 152px); }
+  30%  { transform: translate(160px, 152px); }
+  60%  { transform: translate(165px, 148px); }
+  100% { transform: translate(140px, 152px); }
+}
+.van-seguimiento { animation: moveVanSeg 5s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ============================================================ -->
+<!-- S1: HOME — BUSCAR VIAJE                                      -->
+<!-- ============================================================ -->
+<div class="screen active" id="s1">
+  <div class="home-header">
+    <div class="logo-row">
+      <!-- Logo RESERVVAN SVG recreado fiel a la imagen -->
+      <svg class="reservvan-logo-svg" viewBox="0 0 160 50" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="50" rx="10" fill="white" opacity="0.95"/>
+        <!-- Texto RESERV -->
+        <text x="10" y="22" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800" fill="#00C853" letter-spacing="-0.5">RESERV</text>
+        <!-- Texto VAN debajo -->
+        <text x="10" y="38" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800" fill="#00C853" letter-spacing="-0.5">VAN</text>
+        <!-- Auto SVG simple -->
+        <g transform="translate(100,10)">
+          <!-- Carrocería -->
+          <rect x="0" y="14" width="52" height="20" rx="5" fill="#1A1A2E"/>
+          <rect x="3" y="10" width="42" height="16" rx="4" fill="#00C853"/>
+          <!-- Ventana -->
+          <rect x="6" y="13" width="18" height="10" rx="2" fill="#B3F0D0" opacity="0.9"/>
+          <!-- Ruedas -->
+          <circle cx="11" cy="34" r="6" fill="#333"/>
+          <circle cx="11" cy="34" r="3" fill="#666"/>
+          <circle cx="38" cy="34" r="6" fill="#333"/>
+          <circle cx="38" cy="34" r="3" fill="#666"/>
+          <!-- Faro delantero -->
+          <rect x="46" y="16" width="5" height="8" rx="1" fill="#FFF176"/>
+        </g>
+      </svg>
+      <div class="tuscombis-badge">by Tuscombis</div>
+    </div>
+
+    <!-- Search Card flotante sobre el header -->
+    <div class="search-card">
+      <div class="search-label">¿A dónde vas?</div>
+
+      <!-- ORIGEN -->
+      <div class="search-field" id="fieldOrigen" onclick="abrirSelector('origen')">
+        <span class="search-field-icon">🟢</span>
+        <span class="search-field-placeholder" id="origenText">Seleccioná origen...</span>
+      </div>
+
+      <div class="swap-btn-wrap">
+        <button class="swap-btn" onclick="swapOD()" title="Intercambiar">⇅</button>
+      </div>
+
+      <!-- DESTINO -->
+      <div class="search-field" id="fieldDestino" onclick="abrirSelector('destino')">
+        <span class="search-field-icon">🔴</span>
+        <span class="search-field-placeholder" id="destinoText">Seleccioná destino...</span>
+      </div>
+
+      <!-- FECHA -->
+      <div class="date-field">
+        <span style="font-size:18px;">📅</span>
+        <span class="date-field-text">Hoy · Jueves 30 Apr</span>
+        <span class="date-change">Cambiar</span>
+      </div>
+
+      <button class="btn-buscar" onclick="buscarViajes()">
+        🔍 Buscar viajes
+      </button>
+    </div>
+  </div>
+
+  <div class="content" style="padding-top:20px;">
+    <div class="section-title">Búsquedas recientes</div>
+
+    <div class="reciente-item" onclick="setReciente('Villa del Parque','Retiro')">
+      <div class="reciente-icon">🕐</div>
+      <div class="reciente-text">
+        <strong>Villa del Parque → Retiro</strong>
+        <small>Ayer · 2 resultados</small>
+      </div>
+      <span class="reciente-arrow">›</span>
+    </div>
+
+    <div class="reciente-item" onclick="setReciente('Ruta 7 Km 38','Once')">
+      <div class="reciente-icon">🕐</div>
+      <div class="reciente-text">
+        <strong>Ruta 7 Km 38 → Once</strong>
+        <small>Hace 3 días · 3 resultados</small>
+      </div>
+      <span class="reciente-arrow">›</span>
+    </div>
+
+    <div class="reciente-item" onclick="setReciente('La Reja','Flores')">
+      <div class="reciente-icon">🕐</div>
+      <div class="reciente-text">
+        <strong>La Reja → Flores</strong>
+        <small>Hace 5 días · 1 resultado</small>
+      </div>
+      <span class="reciente-arrow">›</span>
+    </div>
+
+    <div class="spacer-md"></div>
+    <div class="section-title">Accesos rápidos</div>
+
+    <div class="reciente-item" onclick="goTo('sMisViajes')">
+      <div class="reciente-icon" style="background:#FFF8E1;">🧾</div>
+      <div class="reciente-text">
+        <strong>Mis Viajes</strong>
+        <small>Historial y próximas reservas</small>
+      </div>
+      <span class="reciente-arrow">›</span>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab active"><span class="tab-icon">🔍</span><span class="tab-label">Buscar</span></div>
+    <div class="tab" onclick="goTo('sMisViajes')"><span class="tab-icon">🧾</span><span class="tab-label">Mis viajes</span></div>
+    <div class="tab"><span class="tab-icon">📲</span><span class="tab-label">Mi QR</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S2: SELECTOR DE PARADAS (Origen o Destino)                   -->
+<!-- ============================================================ -->
+<div class="screen" id="s2">
+  <div class="selector-header">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+      <button class="back-btn" onclick="goTo('s1')">←</button>
+      <div>
+        <h1 id="selectorTitle">Seleccioná origen</h1>
+        <p id="selectorSub">¿Desde dónde salís?</p>
+      </div>
+    </div>
+    <!-- Mini buscador -->
+    <div style="background:rgba(255,255,255,0.2); border-radius:14px; padding:10px 14px; display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+      <span style="font-size:16px;">🔎</span>
+      <span style="font-size:14px; color:rgba(255,255,255,0.7);">Buscar parada...</span>
+    </div>
+  </div>
+
+  <div class="parada-list" style="overflow-y:auto; flex:1; padding-bottom:20px;">
+    <div style="padding: 14px 0 8px; font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.8px;">Todas las paradas</div>
+
+    <div class="parada-item" onclick="seleccionarParada('Ruta 7 Km 38')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>Ruta 7 Km 38</strong>
+        <small>Merlo · Terminal principal</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+
+    <div class="parada-item" onclick="seleccionarParada('La Reja Centro')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>La Reja Centro</strong>
+        <small>Moreno · Plaza central</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+
+    <div class="parada-item" onclick="seleccionarParada('Villa del Parque')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>Villa del Parque</strong>
+        <small>CABA · Av. San Martín y Nazca</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+
+    <div class="parada-item" onclick="seleccionarParada('Once')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>Once</strong>
+        <small>CABA · Plaza Miserere</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+
+    <div class="parada-item" onclick="seleccionarParada('Flores')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>Flores</strong>
+        <small>CABA · Av. Rivadavia y Nazca</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+
+    <div class="parada-item" onclick="seleccionarParada('Retiro')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>Retiro</strong>
+        <small>CABA · Terminal de Ómnibus</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+
+    <div class="parada-item" onclick="seleccionarParada('Castelar')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>Castelar</strong>
+        <small>Morón · Estación Sarmiento</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+
+    <div class="parada-item" onclick="seleccionarParada('Moreno')">
+      <div class="parada-dot"></div>
+      <div class="parada-info">
+        <strong>Moreno</strong>
+        <small>Moreno · Av. Perón y Ruta 7</small>
+      </div>
+      <span class="parada-check">✓</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S3: RESULTADOS                                               -->
+<!-- ============================================================ -->
+<div class="screen" id="s3">
+  <div class="result-header">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+      <button class="back-btn" onclick="goTo('s1')">←</button>
+      <div style="flex:1;">
+        <div style="font-size:12px; color:rgba(255,255,255,0.7); font-weight:600; margin-bottom:4px;">Jueves 30 Abr · 3 viajes</div>
+        <div class="route-pill" style="display:inline-flex; margin:0; padding:6px 14px;">
+          <span class="route-pill-text" id="resultOrigen">—</span>
+          <span class="route-pill-arrow">→</span>
+          <span class="route-pill-text" id="resultDestino">—</span>
+        </div>
+      </div>
+    </div>
+    <div class="result-tabs">
+      <div class="rtab active">Todos</div>
+      <div class="rtab">Mañana</div>
+      <div class="rtab">Tarde</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Viaje 1 -->
+    <div class="result-card" onclick="goTo('s4')">
+      <div class="rc-top">
+        <div class="rc-times">
+          <div class="rc-time-block">
+            <div class="rc-time">05:55</div>
+            <div class="rc-stop" id="rc1-origen">—</div>
+          </div>
+          <div class="rc-arrow-mid">→</div>
+          <div class="rc-time-block">
+            <div class="rc-time">07:20</div>
+            <div class="rc-stop" id="rc1-destino">—</div>
+          </div>
+        </div>
+        <div class="rc-price-block">
+          <div class="rc-price">$1.800</div>
+          <div class="rc-price-label">por persona</div>
+        </div>
+      </div>
+      <div class="rc-recorrido">🚐 Recorrido Oeste · Línea A</div>
+      <hr class="rc-divider">
+      <div class="rc-bottom">
+        <div class="rc-tags">
+          <span class="tag tag-green">🌅 Mañana</span>
+          <span class="tag tag-yellow">⚡ 3 lugares</span>
+        </div>
+        <div class="rc-seats pocos">💺 3 libres</div>
+      </div>
+    </div>
+
+    <!-- Viaje 2 -->
+    <div class="result-card" onclick="goTo('s4')">
+      <div class="rc-top">
+        <div class="rc-times">
+          <div class="rc-time-block">
+            <div class="rc-time">07:30</div>
+            <div class="rc-stop" id="rc2-origen">—</div>
+          </div>
+          <div class="rc-arrow-mid">→</div>
+          <div class="rc-time-block">
+            <div class="rc-time">08:55</div>
+            <div class="rc-stop" id="rc2-destino">—</div>
+          </div>
+        </div>
+        <div class="rc-price-block">
+          <div class="rc-price">$1.800</div>
+          <div class="rc-price-label">por persona</div>
+        </div>
+      </div>
+      <div class="rc-recorrido">🚐 Recorrido Oeste · Línea B</div>
+      <hr class="rc-divider">
+      <div class="rc-bottom">
+        <div class="rc-tags">
+          <span class="tag tag-green">🌅 Mañana</span>
+          <span class="tag tag-green">✅ Disponible</span>
+        </div>
+        <div class="rc-seats">💺 8 libres</div>
+      </div>
+    </div>
+
+    <!-- Viaje 3 -->
+    <div class="result-card" onclick="goTo('s4')">
+      <div class="rc-top">
+        <div class="rc-times">
+          <div class="rc-time-block">
+            <div class="rc-time">13:00</div>
+            <div class="rc-stop" id="rc3-origen">—</div>
+          </div>
+          <div class="rc-arrow-mid">→</div>
+          <div class="rc-time-block">
+            <div class="rc-time">14:30</div>
+            <div class="rc-stop" id="rc3-destino">—</div>
+          </div>
+        </div>
+        <div class="rc-price-block">
+          <div class="rc-price">$1.800</div>
+          <div class="rc-price-label">por persona</div>
+        </div>
+      </div>
+      <div class="rc-recorrido">🚐 Recorrido Oeste · Línea A</div>
+      <hr class="rc-divider">
+      <div class="rc-bottom">
+        <div class="rc-tags">
+          <span class="tag tag-green">☀️ Tarde</span>
+          <span class="tag tag-green">✅ Disponible</span>
+        </div>
+        <div class="rc-seats">💺 12 libres</div>
+      </div>
+    </div>
+
+    <!-- Viaje 4 - sin disponibilidad -->
+    <div class="result-card lleno">
+      <div class="rc-top">
+        <div class="rc-times">
+          <div class="rc-time-block">
+            <div class="rc-time" style="color:var(--muted);">18:00</div>
+            <div class="rc-stop">—</div>
+          </div>
+          <div class="rc-arrow-mid" style="color:var(--muted);">→</div>
+          <div class="rc-time-block">
+            <div class="rc-time" style="color:var(--muted);">19:30</div>
+            <div class="rc-stop">—</div>
+          </div>
+        </div>
+        <div class="rc-price-block">
+          <div class="rc-price" style="color:var(--muted);">$1.800</div>
+          <div class="rc-price-label">por persona</div>
+        </div>
+      </div>
+      <div class="rc-recorrido" style="color:var(--muted);">🚐 Recorrido Oeste · Línea B</div>
+      <hr class="rc-divider">
+      <div class="rc-bottom">
+        <div class="rc-tags">
+          <span class="tag tag-gray">🌙 Noche</span>
+          <span class="tag tag-red">Sin disponibilidad</span>
+        </div>
+        <div class="rc-seats">💺 0 libres</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab" onclick="goTo('s1')"><span class="tab-icon">🔍</span><span class="tab-label">Buscar</span></div>
+    <div class="tab active"><span class="tab-icon">🗓️</span><span class="tab-label">Resultados</span></div>
+    <div class="tab" onclick="goTo('sMisViajes')"><span class="tab-icon">🧾</span><span class="tab-label">Mis viajes</span></div>
+    <div class="tab"><span class="tab-icon">📲</span><span class="tab-label">Mi QR</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S4: DETALLE DEL VIAJE                                        -->
+<!-- ============================================================ -->
+<div class="screen" id="s4">
+  <div class="detail-hero">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:18px;">
+      <button class="back-btn" onclick="goTo('s3')">←</button>
+      <div style="font-size:14px; font-weight:700; color:rgba(255,255,255,0.9);">Recorrido Oeste · Línea A</div>
+    </div>
+    <div class="detail-times">
+      <div class="detail-time-block">
+        <div class="detail-time">05:55</div>
+        <div class="detail-stop" id="detailOrigen">—</div>
+      </div>
+      <div class="detail-arrow">→</div>
+      <div class="detail-time-block">
+        <div class="detail-time">07:20</div>
+        <div class="detail-stop" id="detailDestino">—</div>
+      </div>
+    </div>
+    <div class="detail-badges">
+      <div class="detail-badge">1h 25min</div>
+      <div class="detail-badge">$1.800</div>
+      <div class="detail-badge">💺 3 libres</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Conductor -->
+    <div class="section-title">Conductor</div>
+    <div class="conductor-card">
+      <div class="conductor-avatar">MR</div>
+      <div class="conductor-info">
+        <strong>Marcos Rodríguez</strong>
+        <small>Mercedes Sprinter · ACB 127</small>
+      </div>
+      <div class="conductor-rating">
+        <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+        <div class="rating-num">4.9</div>
+      </div>
+    </div>
+
+    <!-- Paradas del recorrido -->
+    <div class="section-title">Paradas del recorrido</div>
+    <div class="route-container">
+      <div class="route-line"></div>
+
+      <div class="stop-row">
+        <div class="stop-dot end"></div>
+        <div class="stop-card">
+          <div class="stop-name">Ruta 7 Km 44</div>
+          <div class="stop-time">05:30 · Salida inicial</div>
+        </div>
+      </div>
+
+      <div class="stop-row">
+        <div class="stop-dot origen"></div>
+        <div class="stop-card mi-origen">
+          <div class="stop-name" id="stopOrigen">—</div>
+          <div class="stop-time">05:55 · Tu parada de origen</div>
+          <span class="stop-badge stop-badge-green">📍 Subís aquí</span>
+        </div>
+      </div>
+
+      <div class="stop-row">
+        <div class="stop-dot"></div>
+        <div class="stop-card">
+          <div class="stop-name">Castelar</div>
+          <div class="stop-time">06:20 · Parada intermedia</div>
+        </div>
+      </div>
+
+      <div class="stop-row">
+        <div class="stop-dot"></div>
+        <div class="stop-card">
+          <div class="stop-name">Flores</div>
+          <div class="stop-time">06:55 · Parada intermedia</div>
+        </div>
+      </div>
+
+      <div class="stop-row">
+        <div class="stop-dot destino"></div>
+        <div class="stop-card mi-destino">
+          <div class="stop-name" id="stopDestino">—</div>
+          <div class="stop-time">07:20 · Tu parada de destino</div>
+          <span class="stop-badge stop-badge-yellow">🏁 Bajás aquí</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="spacer-md"></div>
+    <button class="btn-main" onclick="goTo('s5')">Reservar este viaje →</button>
+    <div class="spacer-sm"></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S5: TIPO DE RESERVA                                          -->
+<!-- ============================================================ -->
+<div class="screen" id="s5">
+  <div class="topbar">
+    <button class="back-btn" onclick="goTo('s4')">←</button>
+    <h1>Tipo de reserva</h1>
+  </div>
+
+  <div class="content">
+    <div style="background:var(--green-light); border-radius:16px; padding:14px 16px; margin-bottom:20px; border:1.5px solid var(--green);">
+      <div style="font-size:12px; font-weight:700; color:var(--green-dark); margin-bottom:2px;">Viaje seleccionado</div>
+      <div style="font-size:14px; font-weight:700; color:var(--text);" id="resumenViaje">—</div>
+    </div>
+
+    <div class="section-title">¿Con qué frecuencia viajás?</div>
+
+    <div class="type-card" id="tc1" onclick="selectType('mensual')">
+      <span class="type-icon">📅</span>
+      <div class="type-info">
+        <strong>Mensual</strong>
+        <small>Reservá días fijos de la semana por todo el mes</small>
+      </div>
+      <div class="radio-dot" id="rd1"></div>
+    </div>
+
+    <div class="type-card" id="tc2" onclick="selectType('diaria')">
+      <span class="type-icon">🎟️</span>
+      <div class="type-info">
+        <strong>Diaria</strong>
+        <small>Para un día específico, sin compromiso</small>
+      </div>
+      <div class="radio-dot" id="rd2"></div>
+    </div>
+
+    <button class="btn-main" onclick="goToDias()">Continuar →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S6A: MENSUAL — días de semana                                -->
+<!-- ============================================================ -->
+<div class="screen" id="sMensual">
+  <div class="topbar">
+    <button class="back-btn" onclick="goTo('s5')">←</button>
+    <h1>Días de la semana</h1>
+  </div>
+  <div class="content">
+    <div class="section-title">¿Qué días de la semana?</div>
+    <div class="week-grid">
+      <div class="wday" data-d="0" onclick="toggleWDay(0)"><span class="wl">D</span></div>
+      <div class="wday" data-d="1" onclick="toggleWDay(1)"><span class="wl">L</span></div>
+      <div class="wday" data-d="2" onclick="toggleWDay(2)"><span class="wl">M</span></div>
+      <div class="wday" data-d="3" onclick="toggleWDay(3)"><span class="wl">X</span></div>
+      <div class="wday" data-d="4" onclick="toggleWDay(4)"><span class="wl">J</span></div>
+      <div class="wday" data-d="5" onclick="toggleWDay(5)"><span class="wl">V</span></div>
+      <div class="wday" data-d="6" onclick="toggleWDay(6)"><span class="wl">S</span></div>
+    </div>
+
+    <div class="pills-box">
+      <div class="section-title" style="margin-bottom:8px;">Días seleccionados</div>
+      <div class="pills-wrap" id="wPills">
+        <span style="color:var(--muted);font-size:13px;">Ningún día seleccionado</span>
+      </div>
+    </div>
+
+    <button class="btn-main" onclick="goTo('sPago')">Continuar →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S6B: DIARIA — elegir fecha                                   -->
+<!-- ============================================================ -->
+<div class="screen" id="sDiaria">
+  <div class="topbar">
+    <button class="back-btn" onclick="goTo('s5')">←</button>
+    <h1>Elegí el día</h1>
+  </div>
+  <div class="content">
+    <div class="section-title">Próximos días disponibles</div>
+    <div id="diasList"></div>
+    <button class="btn-main" onclick="goTo('sPago')">Continuar →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S7: PAGO                                                     -->
+<!-- ============================================================ -->
+<div class="screen" id="sPago">
+  <div class="topbar">
+    <button class="back-btn" onclick="goTo('s5')">←</button>
+    <h1>Forma de pago</h1>
+  </div>
+  <div class="content">
+    <div class="section-title">¿Cómo querés pagar?</div>
+
+    <div class="pago-card" id="p1" onclick="selectPago('eventual')">
+      <div class="pago-icon" style="background:#E8FFF1;">💵</div>
+      <div class="pago-info">
+        <strong>A bordo</strong>
+        <small>Pagás al subir a la combi, en efectivo</small>
+      </div>
+      <div class="radio-dot" id="pr1"></div>
+    </div>
+
+    <div class="pago-card" id="p2" onclick="selectPago('online')">
+      <div class="pago-icon" style="background:#EFF6FF;">📲</div>
+      <div class="pago-info">
+        <strong>Transferencia</strong>
+        <small>Pagás por transferencia antes del viaje</small>
+      </div>
+      <div class="radio-dot" id="pr2"></div>
+    </div>
+
+    <button class="btn-main" onclick="goTo('sConfirm')">Confirmar reserva →</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S8: RESUMEN Y CONFIRMACIÓN                                   -->
+<!-- ============================================================ -->
+<div class="screen" id="sConfirm">
+  <div class="topbar">
+    <button class="back-btn" onclick="goTo('sPago')">←</button>
+    <h1>Confirmá tu reserva</h1>
+  </div>
+  <div class="content">
+
+    <div class="section-title">Detalle de la reserva</div>
+
+    <div class="confirm-card">
+      <div class="confirm-row">
+        <div class="confirm-icon">🟢</div>
+        <div>
+          <div class="confirm-label">Origen</div>
+          <div class="confirm-value" id="cf-origen">—</div>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <div class="confirm-icon">🔴</div>
+        <div>
+          <div class="confirm-label">Destino</div>
+          <div class="confirm-value" id="cf-destino">—</div>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <div class="confirm-icon">🕐</div>
+        <div>
+          <div class="confirm-label">Horario de salida (en origen)</div>
+          <div class="confirm-value">05:55 hs</div>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <div class="confirm-icon">🚐</div>
+        <div>
+          <div class="confirm-label">Recorrido</div>
+          <div class="confirm-value">Recorrido Oeste · Línea A</div>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <div class="confirm-icon">📅</div>
+        <div>
+          <div class="confirm-label">Fecha</div>
+          <div class="confirm-value">Jueves 30 de Abril, 2026</div>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <div class="confirm-icon">💰</div>
+        <div>
+          <div class="confirm-label">Total a pagar</div>
+          <div class="confirm-value" style="color:var(--green-dark); font-size:18px;">$1.800</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn-main" onclick="goTo('sExito')">✅ Confirmar y reservar</button>
+    <button class="btn-outline" onclick="goTo('s1')">Cancelar</button>
+
+    <div style="margin-top:16px; font-size:11px; color:var(--muted); text-align:center; line-height:1.5;">
+      Al confirmar aceptás los términos del servicio de RESERVVAN by Tuscombis
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S9: ÉXITO                                                    -->
+<!-- ============================================================ -->
+<div class="screen" id="sExito">
+  <div class="topbar">
+    <h1>Reserva confirmada</h1>
+  </div>
+  <div class="success-wrap">
+    <div class="success-icon">✅</div>
+    <div class="success-title">¡Listo, Juan!</div>
+    <div class="success-sub">
+      Tu lugar está reservado en el viaje de las <strong>05:55 hs</strong>.<br>
+      Te esperamos el <strong>jueves 30 de abril</strong> en tu parada de origen.
+    </div>
+
+    <div style="background:var(--green-light); border-radius:18px; padding:18px; width:100%; margin-bottom:24px; border:1.5px solid var(--green);">
+      <div style="font-size:11px; font-weight:700; color:var(--green-dark); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; text-align:center;">Código de reserva</div>
+      <div style="font-size:28px; font-weight:800; color:var(--text); letter-spacing:4px; text-align:center; margin-bottom:16px;">RV-4821</div>
+
+      <!-- QR SVG generado inline -->
+      <div style="display:flex; justify-content:center; margin-bottom:12px;">
+        <div style="background:#fff; border-radius:12px; padding:10px; border:2px solid var(--green); display:inline-block;">
+          <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <!-- Fondo -->
+            <rect width="140" height="140" fill="white"/>
+            <!-- Esquina superior izquierda: finder pattern -->
+            <rect x="8"  y="8"  width="36" height="36" rx="4" fill="#1A1A2E"/>
+            <rect x="13" y="13" width="26" height="26" rx="2" fill="white"/>
+            <rect x="18" y="18" width="16" height="16" rx="1" fill="#1A1A2E"/>
+            <!-- Esquina superior derecha: finder pattern -->
+            <rect x="96" y="8"  width="36" height="36" rx="4" fill="#1A1A2E"/>
+            <rect x="101" y="13" width="26" height="26" rx="2" fill="white"/>
+            <rect x="106" y="18" width="16" height="16" rx="1" fill="#1A1A2E"/>
+            <!-- Esquina inferior izquierda: finder pattern -->
+            <rect x="8"  y="96" width="36" height="36" rx="4" fill="#1A1A2E"/>
+            <rect x="13" y="101" width="26" height="26" rx="2" fill="white"/>
+            <rect x="18" y="106" width="16" height="16" rx="1" fill="#1A1A2E"/>
+            <!-- Logo RESERVVAN en el centro del QR -->
+            <rect x="54" y="54" width="32" height="32" rx="6" fill="var(--green)"/>
+            <text x="70" y="66" font-family="sans-serif" font-size="7" font-weight="800" fill="white" text-anchor="middle">RES</text>
+            <text x="70" y="75" font-family="sans-serif" font-size="7" font-weight="800" fill="white" text-anchor="middle">ERV</text>
+            <text x="70" y="82" font-family="sans-serif" font-size="7" font-weight="800" fill="white" text-anchor="middle">VAN</text>
+            <!-- Módulos datos zona superior (entre finders) -->
+            <rect x="52" y="10" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="58" y="10" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="70" y="10" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="76" y="10" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="82" y="10" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="52" y="16" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="64" y="16" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="76" y="16" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="52" y="22" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="58" y="22" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="64" y="22" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="76" y="22" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="82" y="22" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="58" y="28" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="70" y="28" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="82" y="28" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="52" y="34" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="64" y="34" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="70" y="34" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="76" y="34" width="4" height="4" fill="#1A1A2E"/>
+            <!-- Módulos zona izquierda (entre finders) -->
+            <rect x="10" y="52" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="16" y="52" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="28" y="52" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="34" y="52" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="10" y="58" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="22" y="58" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="34" y="58" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="16" y="64" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="28" y="64" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="10" y="70" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="16" y="70" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="34" y="70" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="22" y="76" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="28" y="76" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="10" y="82" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="22" y="82" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="34" y="82" width="4" height="4" fill="#1A1A2E"/>
+            <!-- Módulos zona derecha (entre finders) -->
+            <rect x="102" y="52" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="114" y="52" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="126" y="52" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="108" y="58" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="120" y="58" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="102" y="64" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="114" y="64" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="126" y="64" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="102" y="70" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="108" y="70" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="120" y="70" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="108" y="76" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="126" y="76" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="114" y="82" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="120" y="82" width="4" height="4" fill="#1A1A2E"/>
+            <!-- Módulos zona inferior izquierda -->
+            <rect x="52" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="64" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="76" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="82" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="58" y="108" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="70" y="108" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="76" y="108" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="52" y="114" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="64" y="114" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="82" y="114" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="52" y="120" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="58" y="120" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="70" y="120" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="76" y="120" width="4" height="4" fill="#1A1A2E"/>
+            <!-- Módulos zona inferior derecha -->
+            <rect x="102" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="108" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="120" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="126" y="102" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="114" y="108" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="126" y="108" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="102" y="114" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="108" y="114" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="120" y="114" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="108" y="120" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="114" y="120" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="126" y="120" width="4" height="4" fill="#1A1A2E"/>
+            <!-- Timing patterns -->
+            <rect x="46" y="8"  width="4" height="4" fill="#1A1A2E"/>
+            <rect x="46" y="16" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="46" y="24" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="46" y="32" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="8"  y="46" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="16" y="46" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="24" y="46" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="32" y="46" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="46" y="96" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="46" y="104" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="46" y="112" width="4" height="4" fill="#1A1A2E"/>
+            <rect x="46" y="120" width="4" height="4" fill="#1A1A2E"/>
+          </svg>
+        </div>
+      </div>
+
+      <div style="font-size:12px; color:var(--muted); text-align:center;">Mostralo al conductor al subir</div>
+    </div>
+
+    <button class="btn-main" style="width:100%; margin-top:0;" onclick="goTo('s1')">Volver al inicio</button>
+    <button class="btn-outline" style="width:100%;" onclick="goTo('sMisViajes')">Ver mis viajes</button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S10: MIS VIAJES                                              -->
+<!-- ============================================================ -->
+<div class="screen" id="sMisViajes">
+  <div class="topbar">
+    <button class="back-btn" onclick="goTo('s1')">←</button>
+    <h1>Mis Viajes</h1>
+  </div>
+  <div class="content">
+    <div class="tab-switcher">
+      <div class="tab-sw active" id="tw1" onclick="switchViajes('futuras')">Próximos</div>
+      <div class="tab-sw" id="tw2" onclick="switchViajes('pasadas')">Historial</div>
+    </div>
+
+    <div id="vFuturas">
+      <!-- Viaje EN CURSO hoy -->
+      <div class="viaje-card" style="border-color:var(--green); background:var(--green-light);">
+        <div class="viaje-top">
+          <div>
+            <div class="viaje-route">Ruta 7 Km 38 → Once</div>
+            <div class="viaje-sub">05:55 hs · Recorrido Oeste · Línea A</div>
+          </div>
+          <div class="viaje-date">Hoy<br><span style="color:var(--green-dark); font-weight:800; font-size:13px;">En curso</span></div>
+        </div>
+        <div class="viaje-meta" style="justify-content:space-between; align-items:center;">
+          <span class="status status-active" style="display:flex;align-items:center;gap:5px;"><span style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.8s infinite;"></span>En curso</span>
+          <button onclick="goTo('sSeguimiento')" style="background:var(--green);color:#fff;border:none;border-radius:12px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">📍 Seguir unidad</button>
+        </div>
+      </div>
+
+      <div class="viaje-card" onclick="goTo('s4')">
+        <div class="viaje-top">
+          <div>
+            <div class="viaje-route">Ruta 7 Km 38 → Once</div>
+            <div class="viaje-sub">05:55 hs · Recorrido Oeste</div>
+          </div>
+          <div class="viaje-date">Vie 1 May<br>2026</div>
+        </div>
+        <div class="viaje-meta">
+          <span class="status status-active">Confirmado</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="vPasadas" style="display:none;">
+      <div class="viaje-card">
+        <div class="viaje-top">
+          <div>
+            <div class="viaje-route">La Reja → Flores</div>
+            <div class="viaje-sub">07:30 hs · Recorrido Oeste</div>
+          </div>
+          <div class="viaje-date">Mié 29 Abr<br>2026</div>
+        </div>
+        <div class="viaje-meta">
+          <span class="status status-done">Realizado</span>
+        </div>
+      </div>
+
+      <div class="viaje-card">
+        <div class="viaje-top">
+          <div>
+            <div class="viaje-route">La Reja → Once</div>
+            <div class="viaje-sub">05:55 hs · Recorrido Oeste</div>
+          </div>
+          <div class="viaje-date">Mar 28 Abr<br>2026</div>
+        </div>
+        <div class="viaje-meta">
+          <span class="status status-done">Realizado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <div class="tab" onclick="goTo('s1')"><span class="tab-icon">🔍</span><span class="tab-label">Buscar</span></div>
+    <div class="tab active"><span class="tab-icon">🧾</span><span class="tab-label">Mis viajes</span></div>
+    <div class="tab"><span class="tab-icon">📲</span><span class="tab-label">Mi QR</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- S11: SEGUIMIENTO DE UNIDAD                                   -->
+<!-- ============================================================ -->
+<div class="screen" id="sSeguimiento">
+  <!-- Status bar superior -->
+  <div style="background:var(--green); padding:52px 20px 0; flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+      <button class="back-btn" onclick="goTo('sMisViajes')">←</button>
+      <div style="flex:1;">
+        <div style="font-size:16px; font-weight:800; color:#fff;">Seguimiento en vivo</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.8);">Ruta 7 Km 38 → Once · Línea A</div>
+      </div>
+      <button onclick="triggerRefresh()" id="refreshBtn" style="background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:18px;flex-shrink:0;">↻</button>
+    </div>
+  </div>
+
+  <!-- Barra de estado en curso -->
+  <div style="background:rgba(26,26,46,0.92); padding:10px 20px; display:flex; align-items:center; gap:10px; flex-shrink:0;">
+    <div class="pulse"></div>
+    <span style="font-size:12px; color:#fff; font-weight:600; flex:1;">Unidad en movimiento · Conductor: Marcos R.</span>
+    <div style="background:var(--green); color:#fff; font-size:12px; font-weight:700; padding:4px 14px; border-radius:20px;">~8 min</div>
+  </div>
+
+  <!-- MAPA SVG -->
+  <div style="flex:1; position:relative; overflow:hidden; background:#f0ebe0; min-height:320px;">
+    <svg viewBox="0 0 390 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+      <!-- Fondo mapa -->
+      <rect width="390" height="360" fill="#f0ebe0"/>
+      <!-- Manzanas / bloques -->
+      <rect x="0"   y="0"   width="70"  height="56"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="80"  y="0"   width="120" height="56"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="215" y="0"   width="90"  height="56"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="320" y="0"   width="70"  height="56"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="0"   y="162" width="70"  height="88"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="80"  y="162" width="120" height="88"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="215" y="162" width="90"  height="88"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="320" y="162" width="70"  height="88"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="0"   y="260" width="70"  height="100" rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <rect x="250" y="262" width="140" height="98"  rx="3" fill="#e4ddd0" opacity="0.8"/>
+      <!-- Parque -->
+      <rect x="310" y="178" width="80" height="78" rx="8" fill="#c4d9a8" opacity="0.85"/>
+      <text x="350" y="222" font-size="9" fill="#4a7a2e" font-weight="600" text-anchor="middle">PARQUE</text>
+      <!-- Ruta 7 principal -->
+      <rect x="0"   y="148" width="390" height="14" fill="#d4a843" opacity="0.6"/>
+      <rect x="0"   y="151" width="390" height="8"  fill="#f5c842" opacity="0.5"/>
+      <rect x="8"   y="144" width="30"  height="20" rx="4" fill="#e8a020"/>
+      <text x="23" y="158" font-size="10" fill="white" font-weight="700" text-anchor="middle">7</text>
+      <!-- Calles horizontales -->
+      <rect x="0" y="58"  width="390" height="5" fill="white" opacity="0.9"/>
+      <rect x="0" y="254" width="390" height="5" fill="white" opacity="0.9"/>
+      <!-- Calles verticales -->
+      <rect x="73"  y="0" width="5" height="360" fill="white" opacity="0.9"/>
+      <rect x="208" y="0" width="6" height="360" fill="white" opacity="0.95"/>
+      <rect x="313" y="0" width="5" height="360" fill="white" opacity="0.9"/>
+
+      <!-- Ruta del recorrido (línea verde punteada) -->
+      <polyline points="30,310 78,310 78,155 211,155 211,72 295,72"
+        stroke="#00C853" stroke-width="4.5" fill="none"
+        stroke-dasharray="10,5" stroke-linecap="round"/>
+
+      <!-- Parada PASADA: Ruta 7 Km 44 (ya pasó) -->
+      <circle cx="78" cy="310" r="9" fill="#9CA3AF" stroke="white" stroke-width="2.5"/>
+      <text x="78" y="314" font-size="9" fill="white" font-weight="800" text-anchor="middle">✓</text>
+      <text x="100" y="305" font-size="8" fill="#666" font-weight="600">Ruta 7 Km 44</text>
+      <text x="100" y="315" font-size="7" fill="#999">05:30 · Pasada</text>
+
+      <!-- Parada ORIGEN del usuario (ya pasó) -->
+      <circle cx="78" cy="155" r="10" fill="#9CA3AF" stroke="white" stroke-width="2.5"/>
+      <text x="78" y="159" font-size="9" fill="white" font-weight="800" text-anchor="middle">✓</text>
+      <text x="96" y="148" font-size="8" fill="#666" font-weight="600">Ruta 7 Km 38</text>
+      <text x="96" y="158" font-size="7" fill="#999">05:55 · Pasada</text>
+      <!-- Badge origen usuario -->
+      <rect x="96" y="162" width="50" height="12" rx="4" fill="#9CA3AF" opacity="0.7"/>
+      <text x="121" y="171" font-size="7" fill="white" font-weight="700" text-anchor="middle">Tu origen</text>
+
+      <!-- Parada PRÓXIMA: Castelar -->
+      <circle cx="211" cy="155" r="10" fill="white" stroke="#00C853" stroke-width="3"/>
+      <text x="211" y="159" font-size="9" fill="#00A844" font-weight="800" text-anchor="middle">P</text>
+      <text x="226" y="148" font-size="8" fill="#444" font-weight="600">Castelar</text>
+      <text x="226" y="158" font-size="7" fill="#00A844" font-weight="700">~8 min</text>
+
+      <!-- Parada DESTINO del usuario: Once -->
+      <circle cx="295" cy="72" r="12" fill="#FFB300" stroke="white" stroke-width="2.5"/>
+      <text x="295" y="77" font-size="11" text-anchor="middle">🏁</text>
+      <text x="310" y="66" font-size="8" fill="#444" font-weight="700">Once</text>
+      <text x="310" y="76" font-size="7" fill="#B45309" font-weight="700">Tu destino</text>
+
+      <!-- Labels zona -->
+      <text x="35"  y="210" font-size="8" fill="#aaa" font-weight="600" text-anchor="middle">MERLO</text>
+      <text x="155" y="30"  font-size="9" fill="#aaa" font-weight="600" text-anchor="middle">MORÓN</text>
+      <text x="350" y="130" font-size="8" fill="#aaa" font-weight="600" text-anchor="middle">FLORES</text>
+      <text x="180" y="300" font-size="9" fill="#aaa" font-weight="600" text-anchor="middle">ZONA SUR</text>
+
+      <!-- VAN animada -->
+      <g class="van-seguimiento">
+        <ellipse cx="0" cy="13" rx="18" ry="6" fill="rgba(0,0,0,0.12)"/>
+        <rect x="-18" y="-12" width="36" height="22" rx="6" fill="#1A1A2E"/>
+        <rect x="-15" y="-9"  width="30" height="16" rx="5" fill="#00C853"/>
+        <rect x="-12" y="-7"  width="16" height="9"  rx="2" fill="#B3F0D0" opacity="0.9"/>
+        <circle cx="-9"  cy="11" r="5" fill="#333"/>
+        <circle cx="9"   cy="11" r="5" fill="#333"/>
+        <circle cx="-9"  cy="11" r="2.5" fill="#666"/>
+        <circle cx="9"   cy="11" r="2.5" fill="#666"/>
+        <rect x="16" y="-5" width="4" height="7" rx="1" fill="#FFF176"/>
+      </g>
+    </svg>
+
+    <!-- Panel inferior overlay -->
+    <div style="position:absolute; bottom:0; left:0; right:0; background:white; border-radius:20px 20px 0 0; padding:18px 20px 20px; box-shadow:0 -6px 24px rgba(0,0,0,0.12);">
+
+      <!-- Encabezado -->
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px;">
+        <div>
+          <div style="font-size:16px; font-weight:800; color:var(--text);">En camino a tu destino</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">Próxima parada: <strong style="color:var(--green-dark);">Castelar</strong></div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:28px; font-weight:800; color:var(--green);">~8 min</div>
+          <div style="font-size:11px; color:var(--muted);">hasta Once</div>
+        </div>
+      </div>
+
+      <!-- Mini lista de paradas -->
+      <div style="display:flex; flex-direction:column; gap:2px;">
+
+        <div style="display:flex; align-items:center; gap:12px; padding:7px 8px; border-radius:12px;">
+          <div style="width:10px; height:10px; border-radius:50%; background:#9CA3AF; flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-size:13px; font-weight:700; color:var(--muted); text-decoration:line-through;">Ruta 7 Km 44</div>
+            <div style="font-size:11px; color:var(--muted);">05:30 · Pasada</div>
+          </div>
+          <span style="font-size:11px; font-weight:700; padding:3px 10px; border-radius:12px; background:#F3F4F6; color:var(--muted);">✓</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; padding:7px 8px; border-radius:12px; background:#E8FFF1;">
+          <div style="width:10px; height:10px; border-radius:50%; background:#9CA3AF; flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-size:13px; font-weight:700; color:var(--muted); text-decoration:line-through;">Ruta 7 Km 38</div>
+            <div style="font-size:11px; color:var(--muted);">05:55 · Tu subida ✓</div>
+          </div>
+          <span style="font-size:11px; font-weight:700; padding:3px 10px; border-radius:12px; background:#9CA3AF; color:white;">✓</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; padding:7px 8px; border-radius:12px; background:var(--green-light);">
+          <div style="width:10px; height:10px; border-radius:50%; background:var(--green); flex-shrink:0; animation:pulse 1.8s infinite;"></div>
+          <div style="flex:1;">
+            <div style="font-size:13px; font-weight:700; color:var(--text);">Castelar</div>
+            <div style="font-size:11px; color:var(--muted);">06:20 · En camino</div>
+          </div>
+          <span style="font-size:11px; font-weight:700; padding:3px 10px; border-radius:12px; background:var(--green); color:white;">~8 min</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:12px; padding:7px 8px; border-radius:12px;">
+          <div style="width:10px; height:10px; border-radius:50%; background:#FFB300; flex-shrink:0;"></div>
+          <div style="flex:1;">
+            <div style="font-size:13px; font-weight:700; color:var(--text);">Once 🏁</div>
+            <div style="font-size:11px; color:var(--muted);">07:20 · Tu bajada · estimado</div>
+          </div>
+          <span style="font-size:11px; font-weight:700; padding:3px 10px; border-radius:12px; background:#FFF8E1; color:#B45309;">~25 min</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /phone -->
+
+<script>
+// ─── Estado ──────────────────────────────────────────────────
+var origen  = '';
+var destino = '';
+var modoSelector = ''; // 'origen' | 'destino'
+var tipoSel = null;
+var pagoSel = null;
+var wDays   = new Set();
+var wNames  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+// ─── Navegación ───────────────────────────────────────────────
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(function(s) {
+    s.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─── Selector de paradas ──────────────────────────────────────
+function abrirSelector(modo) {
+  modoSelector = modo;
+  var title = document.getElementById('selectorTitle');
+  var sub   = document.getElementById('selectorSub');
+  if (modo === 'origen') {
+    title.textContent = 'Seleccioná origen';
+    sub.textContent   = '¿Desde dónde salís?';
+  } else {
+    title.textContent = 'Seleccioná destino';
+    sub.textContent   = '¿Hasta dónde vas?';
+  }
+  // Limpiar selección visual
+  document.querySelectorAll('.parada-item').forEach(function(p) {
+    p.classList.remove('selected');
+  });
+  goTo('s2');
+}
+
+function seleccionarParada(nombre) {
+  // Marcar visualmente
+  document.querySelectorAll('.parada-item').forEach(function(p) {
+    p.classList.remove('selected');
+  });
+  event.currentTarget.classList.add('selected');
+
+  if (modoSelector === 'origen') {
+    origen = nombre;
+    var el = document.getElementById('origenText');
+    el.textContent = nombre;
+    el.className   = 'search-field-text';
+    document.getElementById('fieldOrigen').classList.add('filled');
+  } else {
+    destino = nombre;
+    var el = document.getElementById('destinoText');
+    el.textContent = nombre;
+    el.className   = 'search-field-text';
+    document.getElementById('fieldDestino').classList.add('filled');
+  }
+
+  setTimeout(function() { goTo('s1'); }, 250);
+}
+
+// ─── Intercambiar ─────────────────────────────────────────────
+function swapOD() {
+  var tmp = origen;
+  origen  = destino;
+  destino = tmp;
+
+  var ot = document.getElementById('origenText');
+  var dt = document.getElementById('destinoText');
+
+  if (origen) {
+    ot.textContent = origen;
+    ot.className   = 'search-field-text';
+    document.getElementById('fieldOrigen').classList.add('filled');
+  } else {
+    ot.textContent = 'Seleccioná origen...';
+    ot.className   = 'search-field-placeholder';
+    document.getElementById('fieldOrigen').classList.remove('filled');
+  }
+  if (destino) {
+    dt.textContent = destino;
+    dt.className   = 'search-field-text';
+    document.getElementById('fieldDestino').classList.add('filled');
+  } else {
+    dt.textContent = 'Seleccioná destino...';
+    dt.className   = 'search-field-placeholder';
+    document.getElementById('fieldDestino').classList.remove('filled');
+  }
+}
+
+// ─── Buscar viajes ────────────────────────────────────────────
+function buscarViajes() {
+  if (!origen || !destino) {
+    alert('Por favor seleccioná origen y destino');
+    return;
+  }
+  if (origen === destino) {
+    alert('El origen y destino deben ser distintos');
+    return;
+  }
+  // Actualizar pantalla de resultados
+  var abrev = function(s) { return s.length > 12 ? s.substring(0, 11) + '…' : s; };
+  document.getElementById('resultOrigen').textContent  = abrev(origen);
+  document.getElementById('resultDestino').textContent = abrev(destino);
+  ['rc1','rc2','rc3'].forEach(function(p) {
+    var oel = document.getElementById(p + '-origen');
+    var del = document.getElementById(p + '-destino');
+    if (oel) oel.textContent = abrev(origen);
+    if (del) del.textContent = abrev(destino);
+  });
+  // Actualizar detalle
+  document.getElementById('detailOrigen').textContent  = abrev(origen);
+  document.getElementById('detailDestino').textContent = abrev(destino);
+  document.getElementById('stopOrigen').textContent  = origen;
+  document.getElementById('stopDestino').textContent = destino;
+  // Actualizar confirm
+  document.getElementById('cf-origen').textContent  = origen;
+  document.getElementById('cf-destino').textContent = destino;
+  // Resumen en tipo reserva
+  document.getElementById('resumenViaje').textContent = origen + ' → ' + destino + ' · 05:55 hs';
+  goTo('s3');
+}
+
+// ─── Búsquedas recientes ─────────────────────────────────────
+function setReciente(orig, dest) {
+  origen  = orig;
+  destino = dest;
+  var ot = document.getElementById('origenText');
+  var dt = document.getElementById('destinoText');
+  ot.textContent = orig; ot.className = 'search-field-text';
+  dt.textContent = dest; dt.className = 'search-field-text';
+  document.getElementById('fieldOrigen').classList.add('filled');
+  document.getElementById('fieldDestino').classList.add('filled');
+  buscarViajes();
+}
+
+// ─── Tipo reserva ─────────────────────────────────────────────
+function selectType(t) {
+  tipoSel = t;
+  ['tc1','tc2'].forEach(function(x) { document.getElementById(x).classList.remove('selected'); });
+  ['rd1','rd2'].forEach(function(x) { document.getElementById(x).classList.remove('on'); });
+  if (t === 'mensual') {
+    document.getElementById('tc1').classList.add('selected');
+    document.getElementById('rd1').classList.add('on');
+  } else {
+    document.getElementById('tc2').classList.add('selected');
+    document.getElementById('rd2').classList.add('on');
+  }
+}
+
+function goToDias() {
+  if (!tipoSel) { alert('Seleccioná un tipo de reserva'); return; }
+  if (tipoSel === 'mensual') {
+    goTo('sMensual');
+  } else {
+    buildDiaria();
+    goTo('sDiaria');
+  }
+}
+
+// ─── Días semana ──────────────────────────────────────────────
+function toggleWDay(d) {
+  var el = document.querySelector('[data-d="' + d + '"]');
+  if (wDays.has(d)) { wDays.delete(d); el.classList.remove('selected'); }
+  else              { wDays.add(d);    el.classList.add('selected'); }
+  var c = document.getElementById('wPills');
+  if (wDays.size === 0) {
+    c.innerHTML = '<span style="color:var(--muted);font-size:13px;">Ningún día seleccionado</span>';
+    return;
+  }
+  c.innerHTML = '';
+  [0,1,2,3,4,5,6].forEach(function(i) {
+    if (wDays.has(i)) {
+      var s = document.createElement('span');
+      s.className   = 'pill';
+      s.textContent = wNames[i];
+      c.appendChild(s);
+    }
+  });
+}
+
+// ─── Días diaria ──────────────────────────────────────────────
+var dnES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+function pad(n) { return String(n).padStart(2, '0'); }
+function buildDiaria() {
+  var list = document.getElementById('diasList');
+  list.innerHTML = '';
+  var d = new Date(2026, 3, 30);
+  for (var i = 0; i < 10; i++) {
+    var dow      = d.getDay();
+    var dateStr  = d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+    var dayName  = dnES[dow];
+    var row      = document.createElement('div');
+    row.className = 'day-row';
+    row.innerHTML =
+      '<div class="day-av">' + dayName[0] + '</div>' +
+      '<div class="day-info"><strong>' + dayName + '</strong><small>' + dateStr + '</small></div>' +
+      '<span class="day-check">✓</span>';
+    (function(r) {
+      r.onclick = function() {
+        document.querySelectorAll('.day-row').forEach(function(x) { x.classList.remove('selected'); });
+        r.classList.add('selected');
+      };
+    })(row);
+    list.appendChild(row);
+    d.setDate(d.getDate() + 1);
+  }
+}
+
+// ─── Pago ─────────────────────────────────────────────────────
+function selectPago(p) {
+  pagoSel = p;
+  ['p1','p2'].forEach(function(x)   { document.getElementById(x).classList.remove('selected'); });
+  ['pr1','pr2'].forEach(function(x) { document.getElementById(x).classList.remove('on'); });
+  if (p === 'eventual') {
+    document.getElementById('p1').classList.add('selected');
+    document.getElementById('pr1').classList.add('on');
+  } else {
+    document.getElementById('p2').classList.add('selected');
+    document.getElementById('pr2').classList.add('on');
+  }
+}
+
+// ─── Mis Viajes tabs ──────────────────────────────────────────
+function switchViajes(tab) {
+  document.getElementById('tw1').classList.toggle('active', tab === 'futuras');
+  document.getElementById('tw2').classList.toggle('active', tab === 'pasadas');
+  document.getElementById('vFuturas').style.display = tab === 'futuras' ? 'block' : 'none';
+  document.getElementById('vPasadas').style.display = tab === 'pasadas' ? 'block' : 'none';
+}
+
+// ─── Refresh mapa seguimiento ─────────────────────────────────
+function triggerRefresh() {
+  var btn = document.getElementById('refreshBtn');
+  btn.style.transition = 'transform 0.5s ease';
+  btn.style.transform  = 'rotate(360deg)';
+  setTimeout(function() {
+    btn.style.transition = '';
+    btn.style.transform  = '';
+  }, 520);
+}
+
+// ─── Init ─────────────────────────────────────────────────────
+selectType('diaria');
+buildDiaria();
+selectPago('eventual');
+</script>
+</body>
+</html>
